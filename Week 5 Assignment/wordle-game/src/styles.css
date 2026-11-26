@@ -1,0 +1,156 @@
+
+/* Overall page styling */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+/* Main application */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Game heading */
+header {
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  font-size: 36px;
+  letter-spacing: 5px;
+  margin: 5px;
+}
+
+header p {
+  color: #666;
+}
+
+/* Six-row game board */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 30px;
+}
+
+/* One row of five tiles */
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+/* Individual letter tile */
+.tile {
+  width: 55px;
+  height: 55px;
+  border: 2px solid #d3d6da;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 27px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Letter color results */
+.correct {
+  background: #6aaa64;
+  border-color: #6aaa64;
+  color: white;
+}
+
+.present {
+  background: #c9b458;
+  border-color: #c9b458;
+  color: white;
+}
+
+.absent {
+  background: #787c7e;
+  border-color: #787c7e;
+  color: white;
+}
+
+/* Keyboard layout */
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.keyboard button {
+  border: none;
+  border-radius: 4px;
+  background: #d3d6da;
+  color: #222;
+  font-weight: bold;
+  height: 55px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.keyboard button.correct,
+.keyboard button.present,
+.keyboard button.absent {
+  color: white;
+}
+
+/* Win and loss message */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.modal-content button {
+  background: #6aaa64;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Adjust the game for smaller screens */
+@media (max-width: 400px) {
+  .tile {
+    width: 48px;
+    height: 48px;
+  }
+
+  .keyboard button {
+    height: 48px;
+    font-size: 11px;
+  }
+}
